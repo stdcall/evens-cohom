@@ -1,0 +1,76 @@
+[
+ {
+  "file": "checks/lean/EvensCohomology/GolodShafarevichBound.lean",
+  "declarations": [
+   "EvensCohomology.GolodShafarevichBound.le_of_dim_count",
+   "EvensCohomology.GolodShafarevichBound.golod_shafarevich"
+  ],
+  "book": "Section 2.4, proof of Theorem 2.4.1 (Golod and Safarevic), pp. 14-16, as corrected (G non-trivial): with d_j = dim I^j/I^(j+1) (a j in Lean) and e_j = dim Q_j/Q_(j+1), from d_0 = 1, e_0 = 0, the dimension equality e_j + d_(j+1) = d d_j, the inequalities r (d_0 + ... + d_(j-1)) >= e_0 + ... + e_j for j >= 1, finitely many non-zero d_j, and 1 <= d <= r, it follows that d^2 < 4r; and r >= d follows from r q + q - 1 >= d q with q = dim kG >= 1.",
+  "limitations": "Only the numerical part of the proof: the finite sums are evaluated over Q at t = d/2r, the recursion gives t E = d t A - A + 1 and Abel summation of the partial-sum inequalities gives E <= r t A (the book's comparison of e(t)/(1 - t) with r t d(t)/(1 - t)). The hypotheses are taken from the module theory of the proof, which is not formalized: the minimal resolution and the ranks d, r, their identification with dim H^1(G, F_p), dim H^2(G, F_p), the filtrations I^j P and Q_j, the exact sequences and the dimension count of Q -> P -> I -> 0. The inequality and every step of the proof are checked on all groups of order 2^n (n <= 5), 3^n (n <= 4), 5^n (n <= 3), 7^n (n <= 2) in checks/sage/ch1-6.py.",
+  "passages": [
+   "th:golod-shafarevich",
+   "eq:dimension-equality",
+   "eq:poincare-inequality"
+  ],
+  "required_olean": [
+   "Mathlib/Algebra/BigOperators/Intervals.olean",
+   "Mathlib/Algebra/Order/BigOperators/Ring/Finset.olean",
+   "Mathlib/Algebra/Order/Field/Rat.olean",
+   "Mathlib/Data/Rat/Cast/Order.olean",
+   "Mathlib/Tactic/FieldSimp.olean",
+   "Mathlib/Tactic/LinearCombination.olean",
+   "Mathlib/Tactic/Linarith.olean",
+   "Mathlib/Tactic/Positivity.olean",
+   "Mathlib/Tactic/Ring.olean"
+  ]
+ },
+ {
+  "file": "checks/lean/EvensCohomology/MetacyclicWeights.lean",
+  "declarations": [
+   "EvensCohomology.MetacyclicWeights.pow_eq_pow_iff",
+   "EvensCohomology.MetacyclicWeights.pow_prime_self",
+   "EvensCohomology.MetacyclicWeights.pow_ne_pow_pred",
+   "EvensCohomology.MetacyclicWeights.pow_ne_pow_sub_prime",
+   "EvensCohomology.MetacyclicWeights.pow_eq_pow_prime_iff",
+   "EvensCohomology.MetacyclicWeights.pow_eq_self_iff",
+   "EvensCohomology.MetacyclicWeights.printed_weights_coincide",
+   "EvensCohomology.MetacyclicWeights.weight_mul",
+   "EvensCohomology.MetacyclicWeights.eliminate",
+   "EvensCohomology.MetacyclicWeights.algebraMap_sub_ne",
+   "EvensCohomology.MetacyclicWeights.const_low",
+   "EvensCohomology.MetacyclicWeights.const_high"
+  ],
+  "book": "Section 7.3, the Example, pp. 85-86, as corrected (phi(a) = a^r with r a primitive root modulo p, p odd; phi^* fixes beta_1, beta_2, multiplies zeta~_(2j-1) by r^j for j <= p and zeta~_(2p) by r, zeta~_(2j-1) = zeta~_(2p) zeta~_(2j-2p-1) for j > p): the weight lemma - for p + 1 < s <= 2p - 1, r^s = r and r^s = r^p only for s = 2p - 1, and r^s differs from r^(s-1) and r^(s-p) - and its consequence: in zeta~_(2i-1) zeta~_(2j-1) = c beta_1 zeta~_(2(i+j-1)-1) (i + j <= p + 1) resp. + d beta_2^(i+j-p-1) zeta~_(2p) + e beta_1 beta_2^(i+j-p-1) zeta~_(2p-1) (p + 1 < i + j <= 2p - 1), c = 0, and d = e = 0 unless i + j = 2p - 1; with the printed phi(a) = a^2 and p = 7 the weights of the left side and of the d- and e-terms coincide for i + j = 10.",
+  "limitations": "H^*(G, k) is an arbitrary k-algebra A (k a field over ZMod p) with an algebra endomorphism phi; the values of phi^* on beta_1, beta_2, zeta~_(2j-1), zeta~_(2p), the definition of zeta~_(2j-1) for j > p and the shape of the relations (positions in E_oo) are hypotheses taken from the text, and the linear independence of the classes multiplying c, d, e (non-vanishing of beta_1 zeta~_(2(i+j-1)-1) in the first range) is assumed. Not covered: that phi is an automorphism of G, the computation of phi^* (checked for p = 3, 5, 7 in checks/sage/ch7-10.py), the spectral sequence, and the exceptional case i + j = 2p - 1 (d = 0 and e = 0 by multiplying with zeta~_(2p-1) and beta_2). The weight arithmetic is also checked for all primes 3 <= p < 200 in checks/sage/ch7-10.py.",
+  "passages": [
+   "passage:metacyclic-weight-argument"
+  ],
+  "required_olean": [
+   "Mathlib/Algebra/Algebra/Basic.olean",
+   "Mathlib/Algebra/Field/ZMod.olean",
+   "Mathlib/GroupTheory/OrderOfElement.olean",
+   "Mathlib/Tactic/Module.olean"
+  ]
+ },
+ {
+  "file": "checks/lean/EvensCohomology/NormElementaryProduct.lean",
+  "declarations": [
+   "EvensCohomology.NormElementaryProduct.zmod_pow_prime",
+   "EvensCohomology.NormElementaryProduct.universal",
+   "EvensCohomology.NormElementaryProduct.prod_zmod",
+   "EvensCohomology.NormElementaryProduct.prod_range"
+  ],
+  "book": "Section 6.3, proof of Proposition 6.3.1, p. 63, and proof of Corollary 6.3.2, p. 64: for a prime p and xi, eta in a commutative ring of characteristic p, prod_(i=0)^(p-1) (eta - i xi) = eta^p - xi^(p-1) eta (also with i running over F_p, and as an identity of F_p[xi][eta]).",
+  "limitations": "The ring of the book is S_Z(E^), which in positive degrees is the symmetric algebra F_p[xi, eta] (Section 3.5); this identification, the Kunneth description of H^(2p)(G, Z), the double coset formula, the principal ideals Ker res_(E -> F_i) and the divisibility of the norm, the constant c = 1 mod p, and in Corollary 6.3.2 the fact that the eta - i xi are the classes restricting to chi are not formalized. The identity is also checked for p <= 13 in checks/sage/ch1-6.py.",
+  "passages": [
+   "prop:norm-elementary",
+   "cor:norm-product"
+  ],
+  "required_olean": [
+   "Mathlib/Algebra/CharP/Frobenius.olean",
+   "Mathlib/Algebra/Field/ZMod.olean",
+   "Mathlib/Algebra/Polynomial/BigOperators.olean",
+   "Mathlib/Algebra/Polynomial/Roots.olean"
+  ]
+ }
+]
